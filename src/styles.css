@@ -5,9 +5,9 @@
   --font-sans: "Space Grotesk Variable", "Space Grotesk", ui-sans-serif, system-ui,
     sans-serif;
 
-  --color-bg: #0c0c0c;
-  --color-bg-elevated: #141414;
-  --color-surface: #181816;
+  --color-bg: #060606;
+  --color-bg-elevated: #101010;
+  --color-surface: #141412;
   --color-fg: #f3f1ec;
   --color-muted: #8c8982;
   --color-subtle: #5e5c57;
@@ -44,14 +44,14 @@
   html {
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
-    background: #0c0c0c;
+    background: #060606;
     color: var(--color-fg);
     scroll-padding-top: 5rem;
   }
 
   body {
     font-family: var(--font-sans);
-    background: #0c0c0c;
+    background: #060606;
     color: var(--color-fg);
     min-height: 100%;
     overflow-x: hidden;
