@@ -37,6 +37,11 @@ function RealizaceIndex() {
     ? projects.filter((p) => categorySlug(p.category) === typ)
     : projects;
 
+  const firstRow = ["Schodiště", "Zábradlí", "Terasy"].filter((type) =>
+    projectTypes.includes(type),
+  );
+  const secondRow = projectTypes.filter((type) => !firstRow.includes(type));
+
   return (
     <SiteShell>
       <PageHero kicker="Portfolio" title="Realizace">
@@ -45,19 +50,42 @@ function RealizaceIndex() {
       </PageHero>
 
       <section className="page-grid py-14 md:py-20">
-        <nav
-          aria-label="Filtr podle typu"
-          className="mb-10 flex flex-wrap gap-x-1 gap-y-2 border-b border-line"
-        >
-          <FilterLink label="Vše" active={!typ} />
-          {projectTypes.map((type) => (
-            <FilterLink
-              key={type}
-              label={type}
-              typ={categorySlug(type)}
-              active={typ === categorySlug(type)}
-            />
-          ))}
+        <nav aria-label="Filtr podle typu" className="mb-10 border-b border-line">
+          <div className="flex flex-col gap-y-2 sm:hidden">
+            <div className="flex flex-wrap gap-x-1">
+              <FilterLink label="Vše" active={!typ} />
+              {firstRow.map((type) => (
+                <FilterLink
+                  key={type}
+                  label={type}
+                  typ={categorySlug(type)}
+                  active={typ === categorySlug(type)}
+                />
+              ))}
+            </div>
+            <div className="flex flex-wrap gap-x-1">
+              {secondRow.map((type) => (
+                <FilterLink
+                  key={type}
+                  label={type}
+                  typ={categorySlug(type)}
+                  active={typ === categorySlug(type)}
+                />
+              ))}
+            </div>
+          </div>
+
+          <div className="hidden flex-wrap gap-x-1 gap-y-2 sm:flex">
+            <FilterLink label="Vše" active={!typ} />
+            {projectTypes.map((type) => (
+              <FilterLink
+                key={type}
+                label={type}
+                typ={categorySlug(type)}
+                active={typ === categorySlug(type)}
+              />
+            ))}
+          </div>
         </nav>
 
         {visible.length > 0 ? (
