@@ -145,7 +145,7 @@ function FilterLink({
       className={cn(
         "-mb-px border-b px-2 pb-3 text-xs tracking-[0.16em] uppercase transition-colors duration-200 sm:px-3",
         active
-          ? "border-fg text-fg"
+          ? "border-transparent text-fg sm:border-fg"
           : "border-transparent text-muted hover:text-fg",
       )}
     >
